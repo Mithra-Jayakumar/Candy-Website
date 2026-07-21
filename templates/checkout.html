@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Candy Checkout</title>
+<style>
+body {
+    background-image: url("../static/background.jpeg");
+    background-size: cover;
+}
+.box {
+
+    background-color: white;
+    width: 400px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+
+}
+input, select {
+
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+
+}
+button {
+
+    background-color: hotpink;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+
+}
+</style>
+</head>
+<body>
+<script>
+function confirmOrder()
+{
+    alert("Order placed successfully!");
+    return true;
+}
+</script>
+<center>
+<h1>🍬 Checkout 🍬</h1>
+<div class="box">
+<form action="/checkout" method="post" onsubmit="return confirmOrder()">
+<h3>Delivery Details</h3>
+<input type="text" name="name" placeholder="Enter Name" required>
+<input type="text" name="address" placeholder="Enter Address" required>
+<input type="tel" name="phone" placeholder="Enter Phone Number" required>
+<input type="email" name="email" placeholder="Enter Email" required>
+<h3>Payment Method</h3>
+<select name="payment">
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Card Payment</option>
+</select>
+<button type="submit">
+Place Order
+</button>
+</form>
+</div>
+</center>
+</body>
+</html>

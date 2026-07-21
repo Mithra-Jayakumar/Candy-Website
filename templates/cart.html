@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Candy Cart</title>
+<style>
+body {
+    background-image: url("../static/background.jpeg");
+    background-size: cover;
+}
+.cart-box {
+
+    background-color: white;
+    width: 60%;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+
+}
+.item{
+    background-color: #ffe6f0;
+    margin: 15px;
+    padding: 15px;
+}
+button {
+
+    background-color: hotpink;
+    color: white;
+    padding: 10px;
+    border: none;
+    margin: 5px;
+}
+</style>
+</head>
+<body>
+<center>
+<h2>
+<a href="/dashboard"><button>Home 🏠</button></a> |
+<a href="/category"><button>Candies Category 🍬</button></a> |
+<a href="/cart"><button>Cart 🛒</button></a>
+</h2>
+<h1>🛒 Your Candy Cart</h1>
+<div class="cart-box">
+
+{% for item in items %}
+
+<div class="item">
+
+<h3>{{ item[1] }}</h3>
+
+Price : ₹{{ item[2] }}
+
+<br><br>
+
+Quantity : {{ item[3] }}
+
+<br><br>
+
+<a href="/increase/{{ item[0] }}">
+<button>+</button>
+</a>
+
+<a href="/decrease/{{ item[0] }}">
+<button>-</button>
+</a>
+
+<a href="/remove/{{ item[0] }}">
+<button>Remove</button>
+</a>
+
+</div>
+
+{% endfor %}
+<h2>Total: ₹{{ total }}</h2>
+<a href="/checkout">
+<button>
+Proceed to Checkout
+</button>
+</a>
+</div>
+</center>
+</body>
+</html>

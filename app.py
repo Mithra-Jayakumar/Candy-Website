@@ -326,7 +326,7 @@ def checkout():
     conn.close()
     
     # Send confirmation email
-    send_email(email)
+    #send_email(email)
     
     return redirect("/confirmation")
 

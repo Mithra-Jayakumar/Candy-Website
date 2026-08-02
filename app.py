@@ -326,12 +326,7 @@ def checkout():
     conn.close()
     
     # Send confirmation email
-    #send_email(email)
-    try:
-        send_email(email)
-        print("Email sent successfully")
-    except Exception as e:
-        print("Email Error:", e)
+    send_email(email)
     
     return redirect("/confirmation")
 
